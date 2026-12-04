@@ -12,6 +12,9 @@ class TestApp(unittest.TestCase):
         data = response.get_json()
         self.assertEqual(data["service"], "sample-aws-cicd-app")
         self.assertEqual(data["status"], "running")
+        self.assertEqual(
+            data["message"], "Deployed automatically via AWS CodePipeline!"
+        )
 
     def test_health_returns_healthy(self):
         response = self.client.get("/health")

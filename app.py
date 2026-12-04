@@ -11,6 +11,7 @@ def home():
         {
             "service": "sample-aws-cicd-app",
             "status": "running",
+            "message": "Deployed automatically via AWS CodePipeline!",
             "version": os.getenv("APP_VERSION", "1.0.0"),
         }
     ), 200
