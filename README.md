@@ -1,14 +1,14 @@
 # Sample AWS DevOps CI/CD Pipeline
 
-Containerized Python Flask microservice wired for a real-time AWS CI/CD pipeline:
+Containerized Gradio + FastAPI web application wired for a real-time AWS CI/CD pipeline:
 
 **GitHub -> AWS CodeConnections -> AWS CodePipeline -> AWS CodeBuild -> Amazon ECR -> Amazon ECS (Fargate)**
 
 ## Project Structure
 
-- `app.py` - Flask application exposing `/` and `/health` on port `8080`
+- `app.py` - FastAPI + Gradio UI (`/`), ALB health check (`/health`), and JSON metadata (`/api/info`) on port `8080`
 - `tests/test_app.py` - Unit tests executed during CodeBuild `pre_build`
-- `requirements.txt` - Python runtime dependencies (`flask`, `gunicorn`)
+- `requirements.txt` - Python runtime dependencies (`fastapi`, `uvicorn`, `gradio`)
 - `Dockerfile` - Container image definition
 - `buildspec.yml` - AWS CodeBuild instructions to test, build, push to ECR, and emit `imagedefinitions.json`
 
